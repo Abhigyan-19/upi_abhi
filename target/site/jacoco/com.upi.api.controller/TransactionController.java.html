@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">upi-api</a> &gt; <a href="index.source.html" class="el_package">com.upi.api.controller</a> &gt; <span class="el_source">TransactionController.java</span></div><h1>TransactionController.java</h1><pre class="source lang-java linenums">package com.upi.api.controller;
+
+import com.upi.api.dto.*;
+import com.upi.api.model.Transaction;
+import com.upi.api.service.TransactionService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+import java.math.BigDecimal;
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/transaction&quot;)
+public class TransactionController {
+    private final TransactionService txService;
+<span class="fc" id="L16">    public TransactionController(TransactionService txService){ this.txService = txService; }</span>
+
+    @PostMapping(&quot;/transfer&quot;)
+    public ResponseEntity&lt;TransactionResponse&gt; transfer(Authentication auth, @RequestBody TransferRequest req){
+<span class="fc" id="L20">        String fromUpi = (String) auth.getPrincipal();</span>
+<span class="fc" id="L21">        Transaction tx = txService.makeTransfer(fromUpi, req.toUpiId(), new BigDecimal(req.amount()), req.reference());</span>
+<span class="fc" id="L22">        var resp = new TransactionResponse(tx.getId(), tx.getTimestamp(), tx.getFromAccount().getUpiId(), tx.getToAccount().getUpiId(), tx.getAmount().toPlainString(), tx.getStatus(), tx.getReference());</span>
+<span class="fc" id="L23">        return ResponseEntity.ok(resp);</span>
+    }
+
+    @GetMapping(&quot;/history&quot;)
+    public ResponseEntity&lt;List&lt;TransactionResponse&gt;&gt; history(Authentication auth){
+<span class="fc" id="L28">        String upi = (String) auth.getPrincipal();</span>
+<span class="fc" id="L29">        return ResponseEntity.ok(txService.historyFor(upi));</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;String&gt; getById(@PathVariable Long id){
+<span class="nc" id="L34">        return ResponseEntity.ok(&quot;transaction &quot; + id);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>

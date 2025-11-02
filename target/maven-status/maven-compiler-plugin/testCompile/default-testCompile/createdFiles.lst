@@ -1,13 +1,10 @@
 com\upi\api\security\JwtAuthFilterTest.class
+com\upi\api\bdd\steps\AuthSteps.class
+com\upi\api\bdd\steps\TransactionSteps.class
 com\upi\api\UpiApiApplicationTests.class
+com\upi\api\bdd\runner\CucumberTestRunner.class
 com\upi\api\service\TransactionServiceTest.class
-com\upi\api\integration\AuthIntegrationTest.class
 com\upi\api\model\AccountTest.class
 com\upi\api\controller\AccountControllerTest.class
-com\upi\api\service\AuthServiceTest.class
-com\upi\api\controller\AuthControllerTest.class
 com\upi\api\model\TransactionTest.class
-com\upi\api\integration\AccountIntegrationTest.class
-com\upi\api\integration\TransactionIntegrationTest$1.class
 com\upi\api\model\UserTest.class
-com\upi\api\integration\TransactionIntegrationTest.class

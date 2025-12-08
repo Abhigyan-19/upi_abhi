@@ -2,6 +2,8 @@ package com.upi.api.controller;
 
 import com.upi.api.dto.*;
 import com.upi.api.service.AuthService;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +18,7 @@ public class AuthController {
         authService.register(req);
         return ResponseEntity.ok("registered");
     }
+
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest req){
